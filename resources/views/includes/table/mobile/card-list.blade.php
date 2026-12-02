@@ -35,7 +35,7 @@
                 @js($this->withCardModalData($record)),
                 @js($record->deleted_at)
             )">
-            <div class="card-item-details">
+            <div class="{{$this->cardListItemDetail}}">
                 @if ($this->withListCardImage() === 'editable')
                     <div class="card-item-image">
                         @include('slim-dashboard::includes.table.mobile.inline-image', [
