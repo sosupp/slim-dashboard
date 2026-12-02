@@ -150,6 +150,9 @@
 
     @if ($this->allScreenCardListing())
         @include('slim-dashboard::includes.table.card-listing')
+        @if ($this->useSideModal())
+            @include('slim-dashboard::includes.table.side-panel')
+        @endif
     @else
         @if ($this->hasCardListing())
             <div class="for-mobile">

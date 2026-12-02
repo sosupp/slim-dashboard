@@ -468,6 +468,11 @@ abstract class BaseTable extends Component
         return true;
     }
 
+    public function showMobilePageCta(): bool
+    {
+        return true;
+    }
+
     public function groupListingByDate(): bool
     {
         return false;
@@ -488,7 +493,7 @@ abstract class BaseTable extends Component
         return false;
     }
 
-    public function useCustomCardUi($record = null): ?string
+    public function useCustomCardUi($record = null): null|string|View
     {
         return null;
     }
