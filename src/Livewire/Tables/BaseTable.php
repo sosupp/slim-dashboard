@@ -429,6 +429,11 @@ abstract class BaseTable extends Component
         return 'bg-goldrod';
     }
 
+    public function showCardCtaIcon(): bool
+    {
+        return true;
+    }
+
     /**
      * return collection with keys: form and title
      */

@@ -48,7 +48,7 @@
                     {{$this->withListCardImage()}}
                 @endif
 
-                <div class="card-item-info card-item-info-detail">
+                <div class="{{$this->cardListItemCss}}">
                     <div>
                         @if ($this->tableColsForMobile())
                             @foreach ($this->tableCols() as $key => $rowItem)
@@ -146,28 +146,30 @@
                         @endif
                     </div>
 
-                    <div class="card-item-cta as-pointer">
-                        <x-slim-dashboard::icons.chevron-right w="32" color="#535151" stroke="1"/>
+                    @if ($this->showCardCtaIcon())
+                        <div class="card-item-cta as-pointer">
+                            <x-slim-dashboard::icons.chevron-right w="32" color="#535151" stroke="1"/>
 
-                        @if ($this->withListCardEdit($record))
-                            @if (!empty($this->withListCardEdit($record)->navigate))
-                                <a wire:navigate href="{{$this->withListCardEdit($record)->navigate}}"
-                                    class="card-inline-edit"
-                                    x-on:click.stop>
-                                    <x-slim-dashboard::icons.edit w="21" color="green"/>
-                                </a>
-                            @else
+                            @if ($this->withListCardEdit($record))
+                                @if (!empty($this->withListCardEdit($record)->navigate))
+                                    <a wire:navigate href="{{$this->withListCardEdit($record)->navigate}}"
+                                        class="card-inline-edit"
+                                        x-on:click.stop>
+                                        <x-slim-dashboard::icons.edit w="21" color="green"/>
+                                    </a>
+                                @else
 
-                                <span class="card-inline-edit" x-on:click.stop="toggleSidePanel(
-                                    '{{$this->withListCardEdit($record)->form}}',
-                                    '{{$this->withListCardEdit($record)->title}}',
-                                    '{{$record->id}}'
-                                )">
-                                    <x-slim-dashboard::icons.edit w="21" color="green"/>
-                                </span>
+                                    <span class="card-inline-edit" x-on:click.stop="toggleSidePanel(
+                                        '{{$this->withListCardEdit($record)->form}}',
+                                        '{{$this->withListCardEdit($record)->title}}',
+                                        '{{$record->id}}'
+                                    )">
+                                        <x-slim-dashboard::icons.edit w="21" color="green"/>
+                                    </span>
+                                @endif
                             @endif
-                        @endif
-                    </div>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
