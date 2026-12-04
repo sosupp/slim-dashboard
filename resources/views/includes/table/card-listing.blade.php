@@ -1,20 +1,23 @@
-@if ($this->showPaginationFilter())
 <div class="custom-pagination-wrapper">
+    @if ($this->showPaginationFilter())
+        <div class="mobile-page-filters">
+            @include('slim-dashboard::includes.table.mobile.record-filters')
 
-    <div class="mobile-page-filters">
-        @include('slim-dashboard::includes.table.mobile.record-filters')
+            @if ($this->showPagination())
+            @include('slim-dashboard::includes.table.table-navs')
+            @endif
+        </div>
+    @else
+        <span></span>
+    @endif
 
-        @if ($this->showPagination())
-        @include('slim-dashboard::includes.table.table-navs')
-        @endif
-    </div>
-
+    @include('slim-dashboard::includes.table.page-cta')
 </div>
 
 <div class="show-filter-label" style="text-transform: capitalize;margin-bottom: 10px;font-size: 18px;font-weight: bold;">
     <span x-text="filterLabelHeading"></span>
 </div>
-@endif
+
 
 
 <div class="search-and-listing" x-data="{
@@ -24,7 +27,6 @@
     @if($this->mobileTableCta())
     <div class="search-input-and-results" x-data="{openResults: true}">
         @include('slim-dashboard::includes.platform.search-input')
-        @include('slim-dashboard::includes.table.page-cta')
 
         @if ($this->hasSearchResultDropdown)
         <div x-show="openResults" @click.outside="openResults=!openResults">
@@ -101,15 +103,11 @@
     </div>
 
     <div class="item-listings-wrapper {{$this->cardListingWrapper()}}">
-
-
         @if ($this->listAsCards())
-        {!! $this->listAsCards() !!}
+            {!! $this->listAsCards() !!}
         @else
-        @include('slim-dashboard::includes.table.mobile.card-list')
+            @include('slim-dashboard::includes.table.mobile.card-list')
         @endif
-
-
     </div>
 </div>
 
