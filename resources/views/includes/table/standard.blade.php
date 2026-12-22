@@ -18,7 +18,6 @@
 
         <x-slot:bodyRow>
             @if ($this->showGroupedTable())
-
                 {{-- Grouped table toolbar --}}
                 <tr class="date-group-toolbar">
                     <td colspan="{{ $totalColumns }}">
@@ -130,7 +129,6 @@
                     </tr>
 
                 @endforelse
-
             @else
 
                 {{-- EXISTING STANDARD TABLE RENDERER --}}
@@ -138,7 +136,6 @@
                 @if (!empty($this->useCustomTable()))
                     @includeIf($this->useCustomTable())
                 @else
-
                     @forelse ($this->tableRecords as $index => $record)
                         @include(
                             'slim-dashboard::includes.table.desktop.table-record-row',
@@ -158,9 +155,7 @@
                             </td>
                         </tr>
                     @endforelse
-
                 @endif
-
             @endif
         </x-slot:bodyRow>
     </x-slim-dashboard::table>
