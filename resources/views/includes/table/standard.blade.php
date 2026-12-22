@@ -81,11 +81,13 @@
                     @endforeach
 
                     @if ($this->hasActions)
-                    <td wire:ignore class="table-actions-row">
-                        @forelse ($this->tableActions() as $action)
-                            @include('slim-dashboard::includes.table.table-actions')
-                        @empty
-                        @endforelse
+                    <td wire:ignore>
+                        <div class="table-actions-row">
+                            @forelse ($this->tableActions() as $action)
+                                @include('slim-dashboard::includes.table.table-actions')
+                            @empty
+                            @endforelse
+                        </div>
                     </td>
                     @endif
                 </tr>
